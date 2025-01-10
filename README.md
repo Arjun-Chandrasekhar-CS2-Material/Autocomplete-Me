@@ -1,13 +1,18 @@
-# Template repository
+# Autocomplete Me
 
-This is a template from which to create new CS2 assignment repositories. When you create one follow the following checklist:
+In this project you will write code that uses a modified version of binary search to implement an autocomplete algorithm. This project will help solidify your understanding of searching and sorting algorithms.
 
-- [ ] Update the jar attribute in `build.gradle` to use the correct main file, and rename the jar output
-- [ ] Insert the correct jar file name in `run.bash`
+Here is the [project writeup](https://docs.google.com/document/d/1m5y-OdA6CqFiLWLHchwMcAQtHa-DS9O6vaqqeJD_Fzw/edit?usp=sharing).
 
 ## Code to Write
 
-Fill this in
+The project writeup describes the fields and methods you must add to the following classes:
+- `Term.java`
+- `DescendingWeightOrderComparator.java`
+- `LexicographicOrderComparator.java`
+- `PrefixLexicographicOrderComparator.java`
+- `BinarySearchDeluxe.java`
+- `InteractiveAutocomplete.java`
 
 ## Unit Testing
 
@@ -18,14 +23,17 @@ gradle test
 
 ## Running Without Unit Testing
 
-Sometimes a test won't pass, and you don't understand why. In these situations, it can be helpful to run the code without testing it.
-Perhaps you want to add print statements to the code that output the values of variables for the sake of troubleshooting. There is a
-`main` method inside of the class `CustomStringMain.java` that is empty. You can add any code here that you want. In order to compile and run that main method in the terminal, execute this command:
+There is a
+`main` method inside of the class `InteractiveAutocomplete.java` that is empty. At the end of the project you will need to add code to make this method interactive. When you want to test the interactive aspect or your project, execute the following command:
+
 ```
 bash run.bash
 ```
+
 This command still uses `gradle`, so you'll see a message about the build succeeding before seeing any output from your
 code. Of course, this assumes your code has no syntax errors and successfully compiles. It cannot run if it cannot compile.
+
+In the intermediate stages of the project you can also run this command to try to manually test different components of your project.
 
 ## Saving your work
 
