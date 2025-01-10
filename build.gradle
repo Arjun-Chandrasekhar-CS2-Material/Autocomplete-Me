@@ -20,7 +20,7 @@ test {
 
 jar {
     manifest {
-        attributes 'Main-Class': 'XXX.XXX'
+        attributes 'Main-Class': 'autocomplete.InteractiveAutocomplete'
     }
-    archiveFileName="CS2Lab-XXX.jar"
+    archiveFileName="CS2Project-AutocompleteMe.jar"
 }

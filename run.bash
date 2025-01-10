@@ -1,2 +1,2 @@
 gradle build -x test
-java -jar build/libs/XXX.jar
+java -jar build/libs/CS2Project-AutocompleteMe.jar
