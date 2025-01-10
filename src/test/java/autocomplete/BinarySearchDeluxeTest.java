@@ -49,6 +49,25 @@ class BinarySearchDeluxeTest {
         assertEquals(-1, BinarySearchDeluxe.lastIndexOf(terms, new Term("date", 0), comparator), "No match for 'date', should return -1.");
     }
 
+    public void testSortKeys() {
+        Term[] terms = {
+            new Term("apple", 10),
+            new Term("cherry", 30),
+            new Term("banana", 20),
+            new Term("grape", 70),
+            new Term("date", 40)
+        };
+
+        BinarySearchDeluxe.sortKeys(terms, comparator);
+
+        // Check if the array is sorted correctly
+        assertEquals("apple", terms[0].getTerm(), "First term should be 'apple'");
+        assertEquals("banana", terms[1].getTerm(), "Second term should be 'banana'");
+        assertEquals("cherry", terms[2].getTerm(), "Third term should be 'cherry'");
+        assertEquals("date", terms[3].getTerm(), "Fourth term should be 'date'");
+        assertEquals("grape", terms[4].getTerm(), "Fifth term should be 'grape'");
+    }
+
     @Test
     void testNullArguments() {
         Term[] terms = {
@@ -65,6 +84,9 @@ class BinarySearchDeluxeTest {
         assertThrows(NullPointerException.class, () -> BinarySearchDeluxe.lastIndexOf(null, new Term("apple", 0), comparator), "Should throw NullPointerException for null array.");
         assertThrows(NullPointerException.class, () -> BinarySearchDeluxe.lastIndexOf(terms, null, comparator), "Should throw NullPointerException for null key.");
         assertThrows(NullPointerException.class, () -> BinarySearchDeluxe.lastIndexOf(terms, new Term("apple", 0), null), "Should throw NullPointerException for null comparator.");
+
+        assertThrows(NullPointerException.class, () -> BinarySearchDeluxe.sortKeys(null, comparator), "Should throw NullPointerException for null array.");
+        assertThrows(NullPointerException.class, () -> BinarySearchDeluxe.sortKeys(terms, null), "Should throw NullPointerException for null comparator.");
     }
 
     @Test
