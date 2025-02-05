@@ -13,16 +13,16 @@ class PrefixLexicographicOrderComparatorTest {
         Term term2 = new Term("apricot", 200);
         Term term3 = new Term("banana", 300);
 
-        Comparator<Term> comparator = new PrefixLexicographicOrderComparator(3);
+        Comparator<Term> comparator = new PrefixLexicographicOrderComparator(2);
 
-        // term1 and term2 have the same prefix of length 3
-        assertEquals(0, comparator.compare(term1, term2), "term1 and term2 should be considered equal based on the first 3 characters.");
+        // term1 and term2 have the same prefix of length 2
+        assertEquals(0, comparator.compare(term1, term2), "term1 and term2 should be considered equal based on the first 2 characters.");
 
-        // term1 and term3 differ within the first 3 characters
-        assertTrue(comparator.compare(term1, term3) < 0, "term1 should come before term3 lexicographically based on the first 3 characters.");
+        // term1 and term3 differ within the first 2 characters
+        assertTrue(comparator.compare(term1, term3) < 0, "term1 should come before term3 lexicographically based on the first 2 characters.");
 
-        // term3 comes after term1 and term2 within the first 3 characters
-        assertTrue(comparator.compare(term3, term1) > 0, "term3 should come after term1 lexicographically based on the first 3 characters.");
+        // term3 comes after term1 and term2 within the first 2 characters
+        assertTrue(comparator.compare(term3, term1) > 0, "term3 should come after term1 lexicographically based on the first 2 characters.");
     }
 
     @Test
