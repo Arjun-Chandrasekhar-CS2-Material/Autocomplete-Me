@@ -61,11 +61,11 @@ class BinarySearchDeluxeTest {
         BinarySearchDeluxe.sortKeys(terms, comparator);
 
         // Check if the array is sorted correctly
-        assertEquals("apple", terms[0].getTerm(), "First term should be 'apple'");
-        assertEquals("banana", terms[1].getTerm(), "Second term should be 'banana'");
-        assertEquals("cherry", terms[2].getTerm(), "Third term should be 'cherry'");
-        assertEquals("date", terms[3].getTerm(), "Fourth term should be 'date'");
-        assertEquals("grape", terms[4].getTerm(), "Fifth term should be 'grape'");
+        assertEquals("apple", terms[0].getQuery(), "First term should be 'apple'");
+        assertEquals("banana", terms[1].getQuery(), "Second term should be 'banana'");
+        assertEquals("cherry", terms[2].getQuery(), "Third term should be 'cherry'");
+        assertEquals("date", terms[3].getQuery(), "Fourth term should be 'date'");
+        assertEquals("grape", terms[4].getQuery(), "Fifth term should be 'grape'");
     }
 
     @Test

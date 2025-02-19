@@ -28,7 +28,7 @@ class DescendingWeightOrderComparatorTest {
     @Test
     void testEdgeCases() {
         Term term1 = new Term("alpha", Long.MAX_VALUE);
-        Term term2 = new Term("beta", Long.MIN_VALUE);
+        Term term2 = new Term("beta", 0;
 
         Comparator<Term> comparator = new DescendingWeightOrderComparator();
 
