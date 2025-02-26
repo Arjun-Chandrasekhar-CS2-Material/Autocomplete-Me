@@ -58,6 +58,8 @@ class BinarySearchDeluxeTest {
             new Term("date", 40)
         };
 
+        Comparator<Term> comparator = new LexicographicOrderComparator();
+
         BinarySearchDeluxe.sortKeys(terms, comparator);
 
         // Check if the array is sorted correctly
