@@ -35,6 +35,20 @@ class AutocompleteTest {
     }
 
     @Test
+    void testAllMatchesWithNarrowerPrefixes() {
+        Term[] aprMatches = autocomplete.allMatches("apr");
+
+        assertEquals(2, aprMatches.length, "There should be 2 matches for prefix 'apr'.");
+        assertEquals("apricot", aprMatches[0].getQuery(), "The higher-weight apricot term should come first.");
+        assertEquals("apricity", aprMatches[1].getQuery(), "The lower-weight apricity term should come second.");
+
+        Term[] appMatches = autocomplete.allMatches("app");
+
+        assertEquals(1, appMatches.length, "There should be 1 match for prefix 'app'.");
+        assertEquals("apple", appMatches[0].getQuery(), "The sole app prefix match should be apple.");
+    }
+
+    @Test
     void testAllMatchesWithNoMatches() {
         Term[] matches = autocomplete.allMatches("zebra");
 
@@ -68,6 +82,7 @@ class AutocompleteTest {
         assertEquals("apple", sortedTerms[0].getQuery(), "Terms should be sorted lexicographically. 'apple' should be first.");
         assertEquals("banana", sortedTerms[1].getQuery(), "Terms should be sorted lexicographically. 'banana' should be second.");
         assertEquals("cherry", sortedTerms[2].getQuery(), "Terms should be sorted lexicographically. 'cherry' should be third.");
+        assertEquals(3, sortedTerms.length, "The constructor should preserve all terms while sorting.");
     }
 
     @Test
