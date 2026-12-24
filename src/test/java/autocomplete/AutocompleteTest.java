@@ -48,6 +48,10 @@ class AutocompleteTest {
         assertEquals(6, matches.length, "An empty prefix should match all terms.");
         assertEquals("cherry", matches[0].getQuery(), "The first match should be 'cherry' with the highest weight.");
         assertEquals("apocalypse", matches[1].getQuery(), "The second match should be 'apocalypse'.");
+        assertEquals("apricot", matches[2].getQuery(), "The third match should be 'apricot'.");
+        assertEquals("banana", matches[3].getQuery(), "The fourth match should be 'banana'.");
+        assertEquals("apple", matches[4].getQuery(), "The fifth match should be 'apple'.");
+        assertEquals("apricity", matches[5].getQuery(), "The sixth match should be 'apricity'.");
     }
 
     @Test

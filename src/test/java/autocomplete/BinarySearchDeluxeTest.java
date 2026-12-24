@@ -49,7 +49,8 @@ class BinarySearchDeluxeTest {
         assertEquals(-1, BinarySearchDeluxe.lastIndexOf(terms, new Term("date", 0), comparator), "No match for 'date', should return -1.");
     }
 
-    public void testSortKeys() {
+    @Test
+    void testSortKeys() {
         Term[] terms = {
             new Term("apple", 10),
             new Term("cherry", 30),
