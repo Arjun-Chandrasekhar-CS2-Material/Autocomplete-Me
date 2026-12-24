@@ -27,11 +27,13 @@ There is a
 `main` method inside of the class `InteractiveAutocomplete.java` that is empty. At the end of the project you will need to add code to make this method interactive. When you want to test the interactive aspect or your project, execute the following command:
 
 ```
-bash run.bash
+bash run.bash $1 $2
 ```
 
 This command still uses `gradle`, so you'll see a message about the build succeeding before seeing any output from your
 code. Of course, this assumes your code has no syntax errors and successfully compiles. It cannot run if it cannot compile.
+
+`$1` and `$2` are placeholders - you should replace those with the text file of valid queries and the number of terms to display (see assignment writeup for more details).
 
 In the intermediate stages of the project you can also run this command to try to manually test different components of your project.
 
