@@ -24,7 +24,9 @@ class BinarySearchDeluxeTest {
         // First occurrence of "banana"
         assertEquals(2, BinarySearchDeluxe.firstIndexOf(terms, new Term("banana", 0), comparator), "First index of 'banana' should be 2.");
 
-        // No match for "date"
+        // Misses before, between, and after the represented keys
+        assertEquals(-1, BinarySearchDeluxe.firstIndexOf(terms, new Term("aardvark", 0), comparator), "No match for 'aardvark', should return -1.");
+        assertEquals(-1, BinarySearchDeluxe.firstIndexOf(terms, new Term("apricot", 0), comparator), "No match for 'apricot', should return -1.");
         assertEquals(-1, BinarySearchDeluxe.firstIndexOf(terms, new Term("date", 0), comparator), "No match for 'date', should return -1.");
     }
 
@@ -45,7 +47,9 @@ class BinarySearchDeluxeTest {
         // Last occurrence of "banana"
         assertEquals(2, BinarySearchDeluxe.lastIndexOf(terms, new Term("banana", 0), comparator), "Last index of 'banana' should be 2.");
 
-        // No match for "date"
+        // Misses before, between, and after the represented keys
+        assertEquals(-1, BinarySearchDeluxe.lastIndexOf(terms, new Term("aardvark", 0), comparator), "No match for 'aardvark', should return -1.");
+        assertEquals(-1, BinarySearchDeluxe.lastIndexOf(terms, new Term("apricot", 0), comparator), "No match for 'apricot', should return -1.");
         assertEquals(-1, BinarySearchDeluxe.lastIndexOf(terms, new Term("date", 0), comparator), "No match for 'date', should return -1.");
     }
 
@@ -56,7 +60,8 @@ class BinarySearchDeluxeTest {
             new Term("cherry", 30),
             new Term("banana", 20),
             new Term("grape", 70),
-            new Term("date", 40)
+            new Term("date", 40),
+            new Term("elderberry", 50)
         };
 
         Comparator<Term> comparator = new LexicographicOrderComparator();
@@ -68,7 +73,8 @@ class BinarySearchDeluxeTest {
         assertEquals("banana", terms[1].getQuery(), "Second term should be 'banana'");
         assertEquals("cherry", terms[2].getQuery(), "Third term should be 'cherry'");
         assertEquals("date", terms[3].getQuery(), "Fourth term should be 'date'");
-        assertEquals("grape", terms[4].getQuery(), "Fifth term should be 'grape'");
+        assertEquals("elderberry", terms[4].getQuery(), "Fifth term should be 'elderberry'");
+        assertEquals("grape", terms[5].getQuery(), "Sixth term should be 'grape'");
     }
 
     @Test
